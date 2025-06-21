@@ -16,9 +16,13 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
         public decimal HighestActorTotalHealing { get; }
         public decimal HighestActorTotalCrowdControlDurationSeconds { get; }
         public List<ActorBreakdown> DamageBreakdown { get; }
-        public List<DamageEntry<Actor, DamageType>> DamageBySource { get; }
-        public List<DamageEntry<SpellInfo, Actor>> DamageBySkill { get; }
-        public List<DamageEntry<DamageType, Actor>> DamageByType { get; }
+        public List<BreakdownEntry<Actor, DamageType>> DamageBySource { get; }
+        public List<BreakdownEntry<SpellInfo, Actor>> DamageBySkill { get; }
+        public List<BreakdownEntry<DamageType, Actor>> DamageByType { get; }
+
+        public List<BreakdownEntry<Actor, CrowdControlType>> CCBySource { get; }
+        public List<BreakdownEntry<SpellInfo, Actor>> CCBySkill { get; }
+        public List<BreakdownEntry<CrowdControlType, Actor>> CCByType { get; }
         public List<CrowdControlEvent> CrowdControlEvents { get; }
         public List<CombatAction> CombatActions { get; }
 
@@ -111,7 +115,7 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
                     grp => grp
                         .GroupBy(hit => hit.type)
                         .Select(g2 =>
-                            new ExpandedDamageEntry<DamageType>(
+                            new ExpandedEntry<DamageType>(
                                 g2.Key,
                                 g2.Sum(h => h.dmg)
                             )
@@ -130,7 +134,7 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
                     grp => grp
                         .GroupBy(hit => hit.actor)
                         .Select(g2 =>
-                            new ExpandedDamageEntry<Actor>(
+                            new ExpandedEntry<Actor>(
                                 g2.Key,
                                 g2.Sum(h => h.dmg)
                             )
@@ -147,7 +151,7 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
                     grp => grp
                         .GroupBy(hit => hit.actor)
                         .Select(g2 =>
-                            new ExpandedDamageEntry<Actor>(
+                            new ExpandedEntry<Actor>(
                                 g2.Key,
                                 g2.Sum(h => h.dmg)
                             )
@@ -157,17 +161,77 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
                 );
 
             DamageBySource = bySource
-                .Select(b => new DamageEntry<Actor, DamageType>(b.Key, b.Value))
+                .Select(b => new BreakdownEntry<Actor, DamageType>(b.Key, b.Value))
                 .OrderByDescending(b => b.Total)
                 .ToList();
 
             DamageBySkill = bySkill
-                .Select(b => new DamageEntry<SpellInfo, Actor>(b.Key, b.Value))
+                .Select(b => new BreakdownEntry<SpellInfo, Actor>(b.Key, b.Value))
                 .OrderByDescending(b => b.Total)
                 .ToList();
 
             DamageByType = byType
-                .Select(b => new DamageEntry<DamageType, Actor>(b.Key, b.Value))
+                .Select(b => new BreakdownEntry<DamageType, Actor>(b.Key, b.Value))
+                .OrderByDescending(b => b.Total)
+                .ToList();
+            
+            // Group by Actor -> ControlType
+            var ccBySourceDict = CrowdControlEvents
+                .GroupBy(e => e.Actor)
+                .ToDictionary(
+                    grp => grp.Key,
+                    grp => grp
+                        .GroupBy(e => e.Type)
+                        .Select(g2 => new ExpandedEntry<CrowdControlType>(
+                            g2.Key,
+                            g2.Sum(e => e.DurationMS / 1000m)
+                        ))
+                        .OrderByDescending(e => e.Total)
+                        .ToList()
+                );
+
+            // Group by SpellInfo.Name -> Actor
+            var ccBySkillDict = CrowdControlEvents
+                .GroupBy(e => e.SpellInfo.Name)
+                .ToDictionary(
+                    grp => grp.First().SpellInfo,
+                    grp => grp
+                        .GroupBy(e => e.Actor)
+                        .Select(g2 => new ExpandedEntry<Actor>(
+                            g2.Key,
+                            g2.Sum(e => e.DurationMS / 1000m)
+                        ))
+                        .OrderByDescending(e => e.Total)
+                        .ToList()
+                );
+
+            // Group by CrowdControlType -> Actor
+            var ccByTypeDict = CrowdControlEvents
+                .GroupBy(e => e.Type)
+                .ToDictionary(
+                    grp => grp.Key,
+                    grp => grp
+                        .GroupBy(e => e.Actor)
+                        .Select(g2 => new ExpandedEntry<Actor>(
+                            g2.Key,
+                            g2.Sum(e => e.DurationMS / 1000m)
+                        ))
+                        .OrderByDescending(e => e.Total)
+                        .ToList()
+                );
+
+            CCBySource = ccBySourceDict
+                .Select(b => new BreakdownEntry<Actor, CrowdControlType>(b.Key, b.Value))
+                .OrderByDescending(b => b.Total)
+                .ToList();
+
+            CCBySkill = ccBySkillDict
+                .Select(b => new BreakdownEntry<SpellInfo, Actor>(b.Key, b.Value))
+                .OrderByDescending(b => b.Total)
+                .ToList();
+
+            CCByType = ccByTypeDict
+                .Select(b => new BreakdownEntry<CrowdControlType, Actor>(b.Key, b.Value))
                 .OrderByDescending(b => b.Total)
                 .ToList();
 
@@ -267,30 +331,29 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
             public int DurationMS;
             public CrowdControlType Type;
         }
-        public class DamageEntry<TKey1, TKey2>
+        public class BreakdownEntry<TKey1, TKey2>
         {
             public TKey1 Key { get; }
             public decimal Total { get; }
+            public List<ExpandedEntry<TKey2>> ExpandedEntries { get; }
 
-            public List<ExpandedDamageEntry<TKey2>> ExpandedEntries { get; }
-
-            public DamageEntry(TKey1 key, List<ExpandedDamageEntry<TKey2>> expandedEntries)
+            public BreakdownEntry(TKey1 key, List<ExpandedEntry<TKey2>> expandedEntries)
             {
-                this.Key = key;
-                this.Total = expandedEntries.Sum(e => e.Total);
-                this.ExpandedEntries = expandedEntries;
+                Key = key;
+                ExpandedEntries = expandedEntries;
+                Total = expandedEntries.Sum(e => e.Total);
             }
         }
 
-        public class ExpandedDamageEntry<TKey>
+        public class ExpandedEntry<TKey>
         {
             public TKey Key { get; }
             public decimal Total { get; }
 
-            public ExpandedDamageEntry(TKey key, decimal total)
+            public ExpandedEntry(TKey key, decimal total)
             {
-                this.Key = key;
-                this.Total = total;
+                Key = key;
+                Total = total;
             }
         }
     }

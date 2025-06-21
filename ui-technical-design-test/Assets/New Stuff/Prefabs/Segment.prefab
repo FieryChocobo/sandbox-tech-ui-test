@@ -676,13 +676,8 @@ MonoBehaviour:
   Visual: {fileID: 5979361704474245463}
   Rect: {fileID: 9059795500976463151}
   EndLineRoot: {fileID: 8978815011355938798}
-  NameLabel: {fileID: 7100811647987185623}
-  AmountLabel: {fileID: 1469381970427406131}
   SegmentSources: {fileID: -1903958203163296744}
-  labelThreshHold: 0.1
-  centerOffset: 150
-  notchOffset: 90
-  hoverInset: 45
+  hoverInset: 70
 --- !u!114 &-1903958203163296744
 MonoBehaviour:
   m_ObjectHideFlags: 0

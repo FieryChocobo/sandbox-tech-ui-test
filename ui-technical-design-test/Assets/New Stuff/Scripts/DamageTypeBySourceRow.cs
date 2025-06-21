@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TypeBySourceRow : SegmentCoupledRow
+public class DamageTypeBySourceRow : SegmentCoupledRow
 {
     [SerializeField] private Image avatar;
     [SerializeField] private TMP_Text nameLabel;
@@ -23,7 +23,7 @@ public class TypeBySourceRow : SegmentCoupledRow
     [SerializeField] private RectTransform healingBar;
     [SerializeField] private TMP_Text healingLabel;
 
-    public void Init(DeathRecapUiModel.DamageEntry<Actor, DamageType> data, decimal highestActorDamage,
+    public void Init(DeathRecapUiModel.BreakdownEntry<Actor, DamageType> data, decimal highestActorDamage,
         decimal highestActorHealing, PieSegment coupled)
     {
         coupledSegment = coupled;
