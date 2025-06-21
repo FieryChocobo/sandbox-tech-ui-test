@@ -15,12 +15,14 @@ namespace Features.DeathRecap.Scripts
         private TMP_Text totalCrowdControlDurationLabel;
         
         [SerializeField]
+        private TMP_Text totalHealingLabel;
+        
+        [SerializeField]
         private DamageBreakdownTab damageBreakdownTab;
         [SerializeField]
         private ControlTimelineTab controlTimelineTab;
         [SerializeField]
         private CombatLogTab combatLogTab;
-        
         
         private DeathRecapUiModel model;
 
@@ -35,8 +37,9 @@ namespace Features.DeathRecap.Scripts
             
             this.totalDamageLabel.text = String.Format("<b>{0:0,0}</b> Total Damage", this.model.TotalDamage);
             this.totalCrowdControlDurationLabel.text = String.Format("<b>{0:0.##}</b> Total CC", this.model.TotalCrowdControlDurationSeconds);
+            this.totalHealingLabel.text = String.Format("<b>{0:0,0}</b> Total Healing", this.model.TotalHealing);
             
-            this.damageBreakdownTab.Init(this.model.DamageBreakdown, this.model.HighestActorTotalDamage, this.model.HighestActorTotalCrowdControlDurationSeconds);
+            this.damageBreakdownTab.Init(this.model);
             this.controlTimelineTab.Init(this.model.CrowdControlEvents);
             this.combatLogTab.Init(this.model.CombatActions);
 
