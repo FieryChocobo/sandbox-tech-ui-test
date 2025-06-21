@@ -1700,6 +1700,8 @@ GameObject:
   m_Component:
   - component: {fileID: 91666826}
   - component: {fileID: 91666827}
+  - component: {fileID: 91666829}
+  - component: {fileID: 91666828}
   m_Layer: 5
   m_Name: Source by Type Chart
   m_TagString: Untagged
@@ -1722,7 +1724,7 @@ RectTransform:
   - {fileID: 735389141}
   - {fileID: 1283863937}
   m_Father: {fileID: 435413150}
-  m_RootOrder: 4
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -1755,6 +1757,44 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &91666828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91666825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.98823535, g: 0.82745105, b: 0.6666667, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &91666829
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91666825}
+  m_CullTransparentMesh: 1
 --- !u!1 &91787211
 GameObject:
   m_ObjectHideFlags: 0
@@ -5710,9 +5750,9 @@ RectTransform:
   - {fileID: 894994219}
   - {fileID: 1290688822}
   - {fileID: 253921453}
-  - {fileID: 91666826}
-  - {fileID: 948008495}
   - {fileID: 1906378325}
+  - {fileID: 948008495}
+  - {fileID: 91666826}
   - {fileID: 1763737651}
   - {fileID: 902349974}
   - {fileID: 984011766}
@@ -5745,8 +5785,8 @@ MonoBehaviour:
   SkillBySourceRoot: {fileID: 1906378324}
   SkillBySourcePieChart: {fileID: 2085932103}
   SkillBySourceTable: {fileID: 1861240346}
-  groupDropdown: {fileID: 0}
-  typeDropdown: {fileID: 0}
+  groupDropdown: {fileID: 1763737652}
+  typeDropdown: {fileID: 902349975}
   physicalColor: {r: 1, g: 0.47258246, b: 0, a: 1}
   magicalColor: {r: 0.72207546, g: 0, b: 1, a: 1}
   healingColor: {r: 0.32132697, g: 1, b: 0, a: 1}
@@ -10976,7 +11016,20 @@ MonoBehaviour:
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 435413151}
+        m_TargetAssemblyTypeName: Features.DeathRecap.Scripts.DamageBreakdownTab,
+          Assembly-CSharp
+        m_MethodName: SwapCharts
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &902349976
 MonoBehaviour:
@@ -11216,6 +11269,8 @@ GameObject:
   m_Component:
   - component: {fileID: 948008495}
   - component: {fileID: 948008496}
+  - component: {fileID: 948008498}
+  - component: {fileID: 948008497}
   m_Layer: 5
   m_Name: Type By Source Chart
   m_TagString: Untagged
@@ -11271,6 +11326,44 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &948008497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948008494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.98823535, g: 0.82745105, b: 0.6666667, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &948008498
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948008494}
+  m_CullTransparentMesh: 1
 --- !u!1 &957272280
 GameObject:
   m_ObjectHideFlags: 0
@@ -17986,8 +18079,6 @@ MonoBehaviour:
   Rect: {fileID: 1451372722}
   Canvas: {fileID: 1449603724}
   Shade: {fileID: 254162815}
-  pointerFraction: 0
-  pointerOver: 0
 --- !u!114 &1451372727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20246,7 +20337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4a6df3071b44365ae1435ffb9eab77d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemPrefab: {fileID: 1643018856921060355, guid: 58da90b8bcc64cc44bbf7b16ecf40cfd,
+  itemPrefab: {fileID: 4111247801370299294, guid: 7e3d56f2c783bdd4491a24a886db7df4,
     type: 3}
 --- !u!1 &1602821288
 GameObject:
@@ -21292,8 +21383,6 @@ MonoBehaviour:
   Rect: {fileID: 1679001253}
   Canvas: {fileID: 1449603724}
   Shade: {fileID: 1238294126}
-  pointerFraction: 0
-  pointerOver: 0
 --- !u!114 &1679001257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22335,7 +22424,20 @@ MonoBehaviour:
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 435413151}
+        m_TargetAssemblyTypeName: Features.DeathRecap.Scripts.DamageBreakdownTab,
+          Assembly-CSharp
+        m_MethodName: SwapCharts
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1763737653
 MonoBehaviour:
@@ -23768,7 +23870,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4a6df3071b44365ae1435ffb9eab77d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemPrefab: {fileID: 1643018856921060355, guid: 58da90b8bcc64cc44bbf7b16ecf40cfd,
+  itemPrefab: {fileID: 4111247801370299294, guid: 7e3d56f2c783bdd4491a24a886db7df4,
     type: 3}
 --- !u!1 &1875781862
 GameObject:
@@ -24234,6 +24336,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1906378325}
   - component: {fileID: 1906378326}
+  - component: {fileID: 1906378328}
+  - component: {fileID: 1906378327}
   m_Layer: 5
   m_Name: Skill by Source Chart
   m_TagString: Untagged
@@ -24256,7 +24360,7 @@ RectTransform:
   - {fileID: 2105345826}
   - {fileID: 1670136966}
   m_Father: {fileID: 435413150}
-  m_RootOrder: 6
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -24289,6 +24393,44 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1906378327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906378324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.98823535, g: 0.82745105, b: 0.6666667, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1906378328
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906378324}
+  m_CullTransparentMesh: 1
 --- !u!1 &1952282634
 GameObject:
   m_ObjectHideFlags: 0
@@ -25667,8 +25809,6 @@ MonoBehaviour:
   Rect: {fileID: 2085932099}
   Canvas: {fileID: 1449603724}
   Shade: {fileID: 557265479}
-  pointerFraction: 0
-  pointerOver: 0
 --- !u!114 &2085932104
 MonoBehaviour:
   m_ObjectHideFlags: 0

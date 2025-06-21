@@ -6,7 +6,6 @@ namespace Features.UI
     public class Repeater : MonoBehaviour
     {
         public GameObject itemPrefab;
-
         private List<GameObject> children = new List<GameObject>();
 
         public T AddItem<T>()

@@ -121,10 +121,12 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
                 );
 
             // 2) bySkill: key = skill name, expanded entries = per‐Actor
+            //This one is a little weird because we can't compare by reference, so we are grouping by name and then afterward grabbing a sample to keep a SpellInfo around
+            //Ideally we would want an ID or extend SpellInfo with an EqualityComparer but in theory SpellInfo could be used in other places, so I'm not touching it
             var bySkill = allHits
-                .GroupBy(hit => hit.skill)
+                .GroupBy(hit => hit.skill.Name)
                 .ToDictionary(
-                    grp => grp.Key,
+                    grp => grp.First().skill,
                     grp => grp
                         .GroupBy(hit => hit.actor)
                         .Select(g2 =>

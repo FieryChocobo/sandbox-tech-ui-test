@@ -21,6 +21,7 @@ public class PieSegment : MonoBehaviour
     private float _fillFraction;
     private bool _hovered;
     private PieChart _parentPie;
+    private Transform _shade;
     private readonly List<GameObject> _childSegments = new List<GameObject>();
     private SegmentCoupledRow _coupledRow;
 
@@ -32,25 +33,51 @@ public class PieSegment : MonoBehaviour
         return child;
     }
 
-    private void Update()
+    public void SetRow(SegmentCoupledRow row)
     {
-        if (_parentPie == null) return;
-        if (!_parentPie.pointerOver)
+        _coupledRow = row;
+    }
+
+    public void InitSubscriptions(PieChart parentPie)
+    {
+        _parentPie = parentPie;
+
+        _parentPie.PointerFraction.Subscribe(this, OnPointerFractionChanged);
+        _parentPie.PointerOver.Subscribe(this, OnPointerOverChanged);
+    }
+
+    private void OnPointerOverChanged(bool isOver)
+    {
+        if (!isOver && _hovered)
         {
-            if (!_hovered) return;
             _hovered = false;
             OnHoverExit();
-            return;
         }
+        else
+        {
+            UpdateHover(_parentPie.PointerFraction, isOver);
+        }
+    }
 
-        var isOver = _parentPie.pointerFraction > _startingFraction &&
-                     _parentPie.pointerFraction < _startingFraction + _fillFraction;
-        if (isOver && !_hovered)
+    private void OnPointerFractionChanged(float newFraction)
+    {
+        UpdateHover(newFraction, _parentPie.PointerOver);
+    }
+
+    private void UpdateHover(float fraction, bool isOver)
+    {
+        if (!isOver)
+            return;
+
+        var isHoverNow = fraction > _startingFraction &&
+                         fraction < _startingFraction + _fillFraction;
+
+        if (isHoverNow && !_hovered)
         {
             _hovered = true;
             OnHoverEnter();
         }
-        else if (!isOver && _hovered)
+        else if (!isHoverNow && _hovered)
         {
             _hovered = false;
             OnHoverExit();
@@ -72,14 +99,15 @@ public class PieSegment : MonoBehaviour
         if (_childSegments.Count == 0) return;
         if (enable)
         {
-            //Relying on the childIndex to do sorting is a bit messy in the inspector at runtime but avoids extra drawcalls by using nested canvases
-            _parentPie.Shade.transform.SetAsLastSibling();
+            //Relying on the childIndex to do sorting is a bit messy in the inspector at runtime but avoids extra drawcalls by using nested canvases to override sorting layers
+            //TODO: Also super not a fan of each of the Segments separately controlling this, I really should make the PieChart sort stuff and have the Segments simply "say" when they want to be above the Shade
+            _shade.transform.SetAsLastSibling();
             transform.SetAsLastSibling();
         } else
         {
-            //This is a little ugly, but basically we have to remember to move the shade away if we are unselecting this segment specifically because we stopped hovering over its connected list entry
+            //TODO: This is quite ugly, but basically we have to remember to move the shade away if we are unselecting this segment specifically because we stopped hovering over its connected list entry
             //Otherwise this is done in the PieChart
-            if (!bump) _parentPie.Shade.transform.SetAsFirstSibling();
+            if (!bump) _shade.transform.SetAsFirstSibling();
         }
         
         foreach (var child in _childSegments)
@@ -92,12 +120,13 @@ public class PieSegment : MonoBehaviour
     }
 
     public void Init(Color color, float startingFraction, float fillFraction,
-        PieChart chart, PieSegment parentSegment, SegmentCoupledRow coupledRow)
+        PieChart chart, PieSegment parentSegment)
     {
         _parentPie = chart;
+        InitSubscriptions(_parentPie);
         _startingFraction = startingFraction;
         _fillFraction = fillFraction;
-        _coupledRow = coupledRow;
+        _shade = chart.shade;
         Visual.fillAmount = fillFraction;
         Visual.color = color;
         Rect.localEulerAngles = new Vector3(0, 0, -360 * startingFraction);

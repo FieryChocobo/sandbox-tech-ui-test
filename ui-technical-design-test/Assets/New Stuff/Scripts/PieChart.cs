@@ -16,12 +16,11 @@ public class PieChart : MonoBehaviour, IPointerMoveHandler, IPointerExitHandler
     [SerializeField] private Repeater SegmentSources;
     [SerializeField] private RectTransform Rect;
     [SerializeField] private Canvas Canvas;
+    [SerializeField] private RectTransform Shade;
+    public Transform shade => Shade;
     
-    //I don't love doing this here instead of in the Segment code but the IPointerEnter and Exit interfaces can't handle images with fill amounts well
-    //so by doing these calculations here I only do them once and then the Segments can update their visuals by comparing to the pointerFraction
-    public RectTransform Shade;
-    public float pointerFraction;
-    public bool pointerOver;
+    public Observable<float> PointerFraction { get; private set; } = new Observable<float>();
+    public Observable<bool> PointerOver { get; private set; } = new Observable<bool>();
 
     public PieSegment GetSegment(PieSegment parent = null)
     {
@@ -50,21 +49,21 @@ public class PieChart : MonoBehaviour, IPointerMoveHandler, IPointerExitHandler
         {
             if (Vector2.Distance(Vector2.zero, localPoint) > Rect.parent.GetComponent<RectTransform>().sizeDelta.y / 2)
             {
-                pointerOver = false;
+                PointerOver.Value = false;
             }
             else
             {
-                pointerOver = true;
+                PointerOver.Value = true;
                 var pointerVector = localPoint.normalized;
                 var pointerAngle = Vector2.SignedAngle(pointerVector, Vector2.up);
-                pointerFraction = ((pointerAngle) / 360) + 0.5f;
+                PointerFraction.Value = ((pointerAngle) / 360) + 0.5f;
             }
         }
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        pointerOver = false;
+        PointerOver.Value = false;
         Shade.transform.SetAsFirstSibling();
     }
 }
