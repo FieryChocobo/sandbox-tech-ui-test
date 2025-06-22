@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class DamageTypeBySourceRow : SegmentCoupledRow
+public class DamageTypeBySourceRow : MonoBehaviour
 {
     [SerializeField] private Image avatar;
     [SerializeField] private TMP_Text nameLabel;
@@ -26,7 +26,10 @@ public class DamageTypeBySourceRow : SegmentCoupledRow
     public void Init(DeathRecapUiModel.BreakdownEntry<Actor, DamageType> data, decimal highestActorDamage,
         decimal highestActorHealing, PieSegment coupled)
     {
-        coupledSegment = coupled;
+        if (coupled != null)
+        {
+            GetComponent<HighlightCoupledRow>().coupled = coupled;
+        }
         avatar.color = data.Key.IconColor;
         nameLabel.text = data.Key.Name;
         totalBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,

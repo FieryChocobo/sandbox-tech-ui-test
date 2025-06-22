@@ -7,39 +7,45 @@ using Features.DeathRecap.Scripts.Data.UiModel;
 using Features.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class SourceByTypeRow : SegmentCoupledRow
+public class SourceByTypeRow : MonoBehaviour
 {
+    [Header("References")] 
     [SerializeField] private Image avatar;
-    [SerializeField] private TMP_Text name;
+    [SerializeField] private TMP_Text typeName;
     [SerializeField] private RectTransform bar;
     [SerializeField] private TMP_Text label;
     [SerializeField] private GameObject physicalAvatar;
     [SerializeField] private GameObject magicalAvatar;
     [SerializeField] private GameObject healingAvatar;
     [SerializeField] private Repeater sourceColumns;
+    [Header("Values")] 
     [SerializeField] private float maxBarWidth = 96.0f;
     [SerializeField] private float barToTextDistance = 8.0f;
 
     public void Init(DamageType type, List<DeathRecapUiModel.ExpandedEntry<Actor>> actors, PieSegment coupled,
         decimal highest)
     {
-        coupledSegment = coupled;
+        if (coupled != null)
+        {
+            GetComponent<HighlightCoupledRow>().coupled = coupled;
+        }
         var total = actors.Sum(a => a.Total);
         switch (type)
         {
             case DamageType.Physical:
                 physicalAvatar.SetActive(true);
-                name.text = "Physical";
+                typeName.text = "Physical";
                 break;
             case DamageType.Magical:
                 magicalAvatar.SetActive(true);
-                name.text = "Magical";
+                typeName.text = "Magical";
                 break;
             case DamageType.Healing:
                 healingAvatar.SetActive(true);
-                name.text = "Healing";
+                typeName.text = "Healing";
                 break;
         }
 
@@ -68,24 +74,27 @@ public class SourceByTypeRow : SegmentCoupledRow
     public void Init(CrowdControlType type, List<DeathRecapUiModel.ExpandedEntry<Actor>> actors, PieSegment coupled,
         decimal highest)
     {
-        coupledSegment = coupled;
+        if (coupled != null)
+        {
+            GetComponent<HighlightCoupledRow>().coupled = coupled;
+        }
         var total = actors.Sum(a => a.Total);
         switch (type)
         {
             case CrowdControlType.Other:
-                name.text = "Other";
+                typeName.text = "Other";
                 break;
             case CrowdControlType.Root:
-                name.text = "Root";
+                typeName.text = "Root";
                 break;
             case CrowdControlType.Silence:
-                name.text = "Silence";
+                typeName.text = "Silence";
                 break;
             case CrowdControlType.Slow:
-                name.text = "Slow";
+                typeName.text = "Slow";
                 break;
             case CrowdControlType.Stun:
-                name.text = "Stun";
+                typeName.text = "Stun";
                 break;
         }
 
@@ -114,9 +123,12 @@ public class SourceByTypeRow : SegmentCoupledRow
     public void Init(SpellInfo spell, List<DeathRecapUiModel.ExpandedEntry<Actor>> actors, PieSegment coupled,
         decimal highest)
     {
-        coupledSegment = coupled;
+        if (coupled != null)
+        {
+            GetComponent<HighlightCoupledRow>().coupled = coupled;
+        }
         avatar.color = spell.IconColor;
-        name.text = spell.Name;
+        typeName.text = spell.Name;
         var total = actors.Sum(a => a.Total);
         bar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
             this.maxBarWidth * (float)(total / highest));
@@ -142,9 +154,12 @@ public class SourceByTypeRow : SegmentCoupledRow
     
     public void Init(Actor source, List<DeathRecapUiModel.ExpandedEntry<CrowdControlType>> entries, decimal highest, PieSegment coupled)
     {
-        coupledSegment = coupled;
+        if (coupled != null)
+        {
+            GetComponent<HighlightCoupledRow>().coupled = coupled;
+        }
         avatar.color = source.IconColor;
-        name.text = source.Name;
+        typeName.text = source.Name;
         var total = entries.Sum(a => a.Total);
         bar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
             this.maxBarWidth * (float)(total / highest));

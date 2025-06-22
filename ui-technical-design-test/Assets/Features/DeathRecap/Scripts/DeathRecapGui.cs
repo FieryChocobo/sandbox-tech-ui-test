@@ -40,7 +40,7 @@ namespace Features.DeathRecap.Scripts
             this.totalHealingLabel.text = String.Format("<b>{0:0,0}</b> Total Healing", this.model.TotalHealing);
             
             this.damageBreakdownTab.Init(this.model);
-            this.controlTimelineTab.Init(this.model.CrowdControlEvents);
+            this.controlTimelineTab.Init(this.model.CrowdControlEvents, this.model.CombatActions, this.model.HighestActorTotalDamage);
             this.combatLogTab.Init(this.model.CombatActions);
 
             this.ActivateTab1DamageBreakdown();

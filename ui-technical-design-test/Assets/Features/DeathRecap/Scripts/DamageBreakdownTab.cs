@@ -5,6 +5,7 @@ using Features.DeathRecap.Scripts.Data.Raw;
 using Features.DeathRecap.Scripts.Data.UiModel;
 using Features.UI;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Features.DeathRecap.Scripts
@@ -19,7 +20,9 @@ namespace Features.DeathRecap.Scripts
             public Repeater Table;
         }
 
-        [SerializeField] private ChartContainer DmgSourceByType;
+        [Header("References")] [SerializeField]
+        private ChartContainer DmgSourceByType;
+
         [SerializeField] private ChartContainer DmgTypeBySource;
         [SerializeField] private ChartContainer DmgSkillBySource;
         [SerializeField] private ChartContainer CCSourceByType;
@@ -32,6 +35,7 @@ namespace Features.DeathRecap.Scripts
         [SerializeField] private TMP_Dropdown typeDropdown;
 
         //I assume these colors would be stored somewhere else normally but since they aren't set anywhere in this demo I am assigning them here
+        [Header("Values")]
         [SerializeField]
         [Tooltip("The color that should be used for different damage types. 0 = Physical, 1 = Magical, 2 = Healing")]
         private Color[] damageColors;
@@ -45,7 +49,7 @@ namespace Features.DeathRecap.Scripts
         {
             InitChart(
                 data.DamageByType,
-                DmgSourceByType.PieChart,
+                DmgSourceByType,
                 key => key switch
                 {
                     DamageType.Physical => damageColors[0],
@@ -58,14 +62,16 @@ namespace Features.DeathRecap.Scripts
                 {
                     var row = DmgSourceByType.Table.AddItem<SourceByTypeRow>();
                     row.Init(entry.Key, entry.ExpandedEntries, segment, singleHighest);
-                    segment.SetRow(row);
+                    segment.SetRow(row.GetComponent<HighlightCoupledRow>());
                 }
             );
+            if (_lastActive != null) _lastActive.SetActive(false);
             _lastActive = DmgSourceByType.Root;
+            DmgSourceByType.Root.SetActive(true);
 
             InitChart(
                 data.DamageBySource,
-                DmgTypeBySource.PieChart,
+                DmgTypeBySource,
                 actor => actor.IconColor,
                 key => key switch
                 {
@@ -80,28 +86,28 @@ namespace Features.DeathRecap.Scripts
                 {
                     var row = DmgTypeBySource.Table.AddItem<DamageTypeBySourceRow>();
                     row.Init(entry, data.HighestActorTotalDamage, data.HighestActorTotalHealing, segment);
-                    segment.SetRow(row);
+                    segment.SetRow(row.GetComponent<HighlightCoupledRow>());
                 }
             );
             DmgTypeBySource.Root.SetActive(false);
 
             InitChart(
                 data.DamageBySkill,
-                DmgSkillBySource.PieChart,
+                DmgSkillBySource,
                 skill => skill.IconColor,
                 actor => actor.IconColor,
                 (entry, segment, singleHighest) =>
                 {
                     var row = DmgSkillBySource.Table.AddItem<SourceByTypeRow>();
                     row.Init(entry.Key, entry.ExpandedEntries, segment, singleHighest);
-                    segment.SetRow(row);
+                    segment.SetRow(row.GetComponent<HighlightCoupledRow>());
                 }
             );
             DmgSkillBySource.Root.SetActive(false);
 
             InitChart(
                 data.CCByType,
-                CCSourceByType.PieChart,
+                CCSourceByType,
                 key => key switch
                 {
                     CrowdControlType.Silence => effectColors[0],
@@ -116,14 +122,14 @@ namespace Features.DeathRecap.Scripts
                 {
                     var row = CCSourceByType.Table.AddItem<SourceByTypeRow>();
                     row.Init(entry.Key, entry.ExpandedEntries, segment, singleHighest);
-                    segment.SetRow(row);
+                    segment.SetRow(row.GetComponent<HighlightCoupledRow>());
                 }
             );
             CCSourceByType.Root.SetActive(false);
 
             InitChart(
                 data.CCBySource,
-                CCTypeBySource.PieChart,
+                CCTypeBySource,
                 key => key.IconColor,
                 key => key switch
                 {
@@ -138,21 +144,21 @@ namespace Features.DeathRecap.Scripts
                 {
                     var row = CCTypeBySource.Table.AddItem<SourceByTypeRow>();
                     row.Init(entry.Key, entry.ExpandedEntries, singleHighest, segment);
-                    segment.SetRow(row);
+                    segment.SetRow(row.GetComponent<HighlightCoupledRow>());
                 }
             );
             CCTypeBySource.Root.SetActive(false);
 
             InitChart(
                 data.CCBySkill,
-                CCSkillBySource.PieChart,
+                CCSkillBySource,
                 skill => skill.IconColor,
                 key => key.IconColor,
                 (entry, segment, singleHighest) =>
                 {
                     var row = CCSkillBySource.Table.AddItem<SourceByTypeRow>();
                     row.Init(entry.Key, entry.ExpandedEntries, segment, singleHighest);
-                    segment.SetRow(row);
+                    segment.SetRow(row.GetComponent<HighlightCoupledRow>());
                 }
             );
             CCSkillBySource.Root.SetActive(false);
@@ -162,7 +168,7 @@ namespace Features.DeathRecap.Scripts
         // Still, this avoids repeating code, if we want to change how PieCharts are generated, we now only need to do it in one place.
         private void InitChart<TParent, TChild>(
             List<DeathRecapUiModel.BreakdownEntry<TParent, TChild>> entries,
-            PieChart chart,
+            ChartContainer chart,
             //A Lambda that returns the color for the parent
             Func<TParent, Color> parentColorFunc,
             //A Lambda that returns the color for the child
@@ -170,28 +176,31 @@ namespace Features.DeathRecap.Scripts
             // Optional lambda to create and initialize the table row associated with a segment
             Action<DeathRecapUiModel.BreakdownEntry<TParent, TChild>, PieSegment, decimal> setupRow = null)
         {
+            chart.PieChart.Init();
+            chart.Table.Clear();
+
             var total = entries.Sum(e => e.Total);
             var startingFraction = 0f;
             var maxTotal = entries.Max(e => e.Total);
 
             foreach (var entry in entries)
             {
-                var parentSegment = chart.GetSegment();
+                var parentSegment = chart.PieChart.GetSegment();
                 var fillFraction = (float)entry.Total / (float)total;
                 var parentColor = parentColorFunc(entry.Key);
 
                 setupRow?.Invoke(entry, parentSegment, maxTotal);
 
-                parentSegment.Init(parentColor, startingFraction, fillFraction, chart, null);
+                parentSegment.Init(parentColor, startingFraction, fillFraction, chart.PieChart);
 
                 var childStart = 0f;
                 foreach (var child in entry.ExpandedEntries)
                 {
-                    var childSegment = chart.GetSegment(parentSegment);
+                    var childSegment = chart.PieChart.GetSegment(parentSegment);
                     var childFill = (float)child.Total / (float)total;
                     var childColor = childColorFunc(child.Key);
 
-                    childSegment.Init(childColor, childStart, childFill, chart, parentSegment);
+                    childSegment.Init(childColor, childStart, childFill, chart.PieChart);
                     childStart += childFill;
                 }
 

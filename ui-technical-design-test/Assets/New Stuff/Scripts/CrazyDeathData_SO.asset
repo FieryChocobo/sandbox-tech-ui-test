@@ -1,0 +1,421 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa54f4e7b34e8e345bd8de6e287313dd, type: 3}
+  m_Name: CrazyDeathData_SO
+  m_EditorClassIdentifier: 
+  deathData:
+    CombatActions:
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Field of Silence
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 1
+        ControlType: 4
+        ControlDurationMS: 3700
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 1
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Zoomies
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 2
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 1
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Flaming Circle
+          IconColor: {r: 0.9529412, g: 0.49019608, b: 0.09803922, a: 1}
+        DamageType: 1
+        ControlType: 2
+        ControlDurationMS: 400
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 1
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Energy Discharge
+          IconColor: {r: 1, g: 0.9764706, b: 0.53333336, a: 1}
+        DamageType: 1
+        ControlType: 1
+        ControlDurationMS: 550
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Lay On Hands
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 2
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Energy Discharge
+          IconColor: {r: 1, g: 0.9764706, b: 0.53333336, a: 1}
+        DamageType: 1
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Summon Hammer
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Energy Discharge
+          IconColor: {r: 1, g: 0.9764706, b: 0.53333336, a: 1}
+        DamageType: 1
+        ControlType: 1
+        ControlDurationMS: 550
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 1
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Poison Cloud
+          IconColor: {r: 0.49803922, g: 0.30588236, b: 0.32156864, a: 1}
+        DamageType: 1
+        ControlType: 2
+        ControlDurationMS: 2000
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Thunder Clap
+          IconColor: {r: 1, g: 0.84313726, b: 0, a: 1}
+        DamageType: 1
+        ControlType: 1
+        ControlDurationMS: 800
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Ice Shard
+          IconColor: {r: 0.63529414, g: 0.8352941, b: 0.9490196, a: 1}
+        DamageType: 1
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Poison Cloud
+          IconColor: {r: 0.49803922, g: 0.30588236, b: 0.32156864, a: 1}
+        DamageType: 1
+        ControlType: 2
+        ControlDurationMS: 3000
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Healing Wave
+          IconColor: {r: 0.6862745, g: 1, b: 0.8352941, a: 1}
+        DamageType: 2
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Healing Wave
+          IconColor: {r: 0.6862745, g: 1, b: 0.8352941, a: 1}
+        DamageType: 2
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Ice Shard
+          IconColor: {r: 0.63529414, g: 0.8352941, b: 0.9490196, a: 1}
+        DamageType: 1
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Poison Cloud
+          IconColor: {r: 0.49803922, g: 0.30588236, b: 0.32156864, a: 1}
+        DamageType: 1
+        ControlType: 2
+        ControlDurationMS: 2500
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Flaming Circle
+          IconColor: {r: 0.9529412, g: 0.49019608, b: 0.09803922, a: 1}
+        DamageType: 1
+        ControlType: 2
+        ControlDurationMS: 500
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Thunder Clap
+          IconColor: {r: 1, g: 0.84313726, b: 0, a: 1}
+        DamageType: 1
+        ControlType: 1
+        ControlDurationMS: 600
+    - Attack:
+        DamageType: 1
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Field of Silence
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 1
+        ControlType: 4
+        ControlDurationMS: 4200
+    - Attack:
+        DamageType: 1
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Energy Discharge
+          IconColor: {r: 1, g: 0.9764706, b: 0.53333336, a: 1}
+        DamageType: 1
+        ControlType: 1
+        ControlDurationMS: 600
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Zoomies
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 2
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: Lay On Hands
+          IconColor: {r: 0.29803923, g: 0.078431375, b: 0.4627451, a: 1}
+        DamageType: 2
+        ControlType: 0
+        ControlDurationMS: 0
+    - Attack:
+        DamageType: 0
+      castSpell:
+        SpellInfo:
+          Name: 
+          IconColor: {r: 0, g: 0, b: 0, a: 0}
+        DamageType: 0
+        ControlType: 0
+        ControlDurationMS: 0

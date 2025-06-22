@@ -3,19 +3,16 @@ using System.Collections.Generic;
 using Features.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class PieSegment : MonoBehaviour
+public class PieSegment : HighlightCoupler
 {
     [Header("References")] [SerializeField]
     private Image Visual;
-
     [SerializeField] private RectTransform Rect;
     [SerializeField] private RectTransform EndLineRoot;
-    [SerializeField] private Repeater SegmentSources;
-
-    [Header("Values")] [SerializeField] [Tooltip("How much the segment should shrink if it is a child")]
-    private int hoverInset;
+    [SerializeField] private Repeater ChildSegments;
 
     private float _startingFraction;
     private float _fillFraction;
@@ -23,25 +20,26 @@ public class PieSegment : MonoBehaviour
     private PieChart _parentPie;
     private Transform _shade;
     private readonly List<GameObject> _childSegments = new List<GameObject>();
-    private SegmentCoupledRow _coupledRow;
 
     public PieSegment GetChild()
     {
-        var child = SegmentSources.AddItem<PieSegment>();
+        var child = ChildSegments.AddItem<PieSegment>();
         _childSegments.Add(child.gameObject);
+        //This was a doozy of a bug; because that segment is obviously the same Prefab as this inside of the context of the prefab it's referencing this object and not the empty prefab
+        //so when the Repeater Instantiates it, it gets instantiated with the coupled reference set
+        child.SetRow(null);
         child.gameObject.SetActive(false);
         return child;
     }
 
-    public void SetRow(SegmentCoupledRow row)
+    public void SetRow(HighlightCoupledRow row)
     {
-        _coupledRow = row;
+        coupled = row;
     }
 
     public void InitSubscriptions(PieChart parentPie)
     {
         _parentPie = parentPie;
-
         _parentPie.PointerFraction.Subscribe(this, OnPointerFractionChanged);
         _parentPie.PointerOver.Subscribe(this, OnPointerOverChanged);
     }
@@ -94,33 +92,30 @@ public class PieSegment : MonoBehaviour
         Highlight(false, true);
     }
 
-    public void Highlight(bool enable, bool bump)
+    public override void OnHighlight(bool enable, bool activeHighlight)
     {
         if (_childSegments.Count == 0) return;
         if (enable)
         {
+            //TODO: Super not a fan of each of the Segments trying to control the Shade, I really should make the PieChart sort stuff and have the Segments simply "say" when they want to be above the Shade
             //Relying on the childIndex to do sorting is a bit messy in the inspector at runtime but avoids extra drawcalls by using nested canvases to override sorting layers
-            //TODO: Also super not a fan of each of the Segments separately controlling this, I really should make the PieChart sort stuff and have the Segments simply "say" when they want to be above the Shade
             _shade.transform.SetAsLastSibling();
             transform.SetAsLastSibling();
         } else
         {
             //TODO: This is quite ugly, but basically we have to remember to move the shade away if we are unselecting this segment specifically because we stopped hovering over its connected list entry
             //Otherwise this is done in the PieChart
-            if (!bump) _shade.transform.SetAsFirstSibling();
+            if (!activeHighlight) _shade.transform.SetAsFirstSibling();
         }
         
         foreach (var child in _childSegments)
         {
             child.SetActive(enable);
         }
-
-        if (!bump || _coupledRow == null) return;
-        _coupledRow.Highlight(enable, false);
     }
 
     public void Init(Color color, float startingFraction, float fillFraction,
-        PieChart chart, PieSegment parentSegment)
+        PieChart chart)
     {
         _parentPie = chart;
         InitSubscriptions(_parentPie);
@@ -131,12 +126,5 @@ public class PieSegment : MonoBehaviour
         Visual.color = color;
         Rect.localEulerAngles = new Vector3(0, 0, -360 * startingFraction);
         EndLineRoot.localEulerAngles = new Vector3(0, 0, -360 * fillFraction);
-        if (parentSegment)
-        {
-            Canvas.ForceUpdateCanvases();
-            var newSize = Rect.parent.GetComponent<RectTransform>().rect.x - hoverInset;
-            Rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, newSize);
-            Rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, newSize);
-        }
     }
 }

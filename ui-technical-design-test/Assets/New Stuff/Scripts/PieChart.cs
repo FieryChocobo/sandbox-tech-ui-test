@@ -10,10 +10,12 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Networking;
 using UnityEngine.PlayerLoop;
+using UnityEngine.Serialization;
 
 public class PieChart : MonoBehaviour, IPointerMoveHandler, IPointerExitHandler
 {
-    [SerializeField] private Repeater SegmentSources;
+    [Header("References")] 
+    [FormerlySerializedAs("SegmentSources")] [SerializeField] private Repeater Segments;
     [SerializeField] private RectTransform Rect;
     [SerializeField] private Canvas Canvas;
     [SerializeField] private RectTransform Shade;
@@ -22,11 +24,16 @@ public class PieChart : MonoBehaviour, IPointerMoveHandler, IPointerExitHandler
     public Observable<float> PointerFraction { get; private set; } = new Observable<float>();
     public Observable<bool> PointerOver { get; private set; } = new Observable<bool>();
 
+    public void Init()
+    {
+        Segments.Clear();
+    }
+
     public PieSegment GetSegment(PieSegment parent = null)
     {
         if (parent == null)
         {
-            return SegmentSources.AddItem<PieSegment>();
+            return Segments.AddItem<PieSegment>();
         }
         else
         {

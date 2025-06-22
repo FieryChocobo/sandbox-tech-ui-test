@@ -623,7 +623,7 @@ GameObject:
   - component: {fileID: 979845515038901630}
   - component: {fileID: -1903958203163296744}
   m_Layer: 5
-  m_Name: Segment
+  m_Name: PieSegment
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -673,11 +673,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad92d3d267ee283419edd13c07225019, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coupled: {fileID: 0}
   Visual: {fileID: 5979361704474245463}
   Rect: {fileID: 9059795500976463151}
   EndLineRoot: {fileID: 8978815011355938798}
-  SegmentSources: {fileID: -1903958203163296744}
-  hoverInset: 70
+  ChildSegments: {fileID: -1903958203163296744}
+  hoverInset: 80
 --- !u!114 &-1903958203163296744
 MonoBehaviour:
   m_ObjectHideFlags: 0

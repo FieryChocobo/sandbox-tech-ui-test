@@ -200,6 +200,7 @@ GameObject:
   - component: {fileID: 8019454193600408795}
   - component: {fileID: 1704178472457482423}
   - component: {fileID: 4589582358646454297}
+  - component: {fileID: -587323078594809087}
   m_Layer: 5
   m_Name: TypeBySourceRow
   m_TagString: Untagged
@@ -281,8 +282,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee8f8496e4eb0394bbc941efe39fa239, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coupledSegment: {fileID: 0}
-  highlight: {fileID: 1765794304859267729}
   avatar: {fileID: 1643018856275382874}
   nameLabel: {fileID: 1643018856075176740}
   maxBarWidth: 96
@@ -295,6 +294,20 @@ MonoBehaviour:
   magicalLabel: {fileID: 4064388700524332987}
   healingBar: {fileID: 8061544322255353962}
   healingLabel: {fileID: 8061544321289043608}
+--- !u!114 &-587323078594809087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643018856921060355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b467c45e18d495247b67b63262923c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coupledSegment: {fileID: 0}
+  highlight: {fileID: 1765794304859267729}
 --- !u!1 &1765794304859267729
 GameObject:
   m_ObjectHideFlags: 0

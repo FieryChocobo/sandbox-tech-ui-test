@@ -331,6 +331,7 @@ namespace Features.DeathRecap.Scripts.Data.UiModel
             public int DurationMS;
             public CrowdControlType Type;
         }
+        
         public class BreakdownEntry<TKey1, TKey2>
         {
             public TKey1 Key { get; }

@@ -242,6 +242,7 @@ GameObject:
   - component: {fileID: 4650505373949997894}
   - component: {fileID: 4063741841256099626}
   - component: {fileID: 292183964893390137}
+  - component: {fileID: 684496848727759951}
   m_Layer: 5
   m_Name: SourceByTypeRow
   m_TagString: Untagged
@@ -323,10 +324,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e1305d79155eda4b963e9a985265bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coupledSegment: {fileID: 0}
-  highlight: {fileID: 3981857680255843596}
   avatar: {fileID: 4111247802067324359}
-  name: {fileID: 5720831362129271395}
+  typeName: {fileID: 5720831362129271395}
   bar: {fileID: 5720831363069143112}
   label: {fileID: 5720831361753722554}
   physicalAvatar: {fileID: 686630925827183124}
@@ -335,6 +334,20 @@ MonoBehaviour:
   sourceColumns: {fileID: 4591636055322436966}
   maxBarWidth: 96
   barToTextDistance: 8
+--- !u!114 &684496848727759951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4111247801370299294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b467c45e18d495247b67b63262923c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coupled: {fileID: 0}
+  highlight: {fileID: 3981857680255843596}
 --- !u!1 &4111247801864873652
 GameObject:
   m_ObjectHideFlags: 0

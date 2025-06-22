@@ -2,9 +2,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SegmentCoupledRow : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class HighlightCoupledRow : HighlightCoupler, IPointerEnterHandler, IPointerExitHandler
 {
-    public PieSegment coupledSegment;
     [SerializeField] private GameObject highlight;
     private ScrollRect _scrollRect;
     private RectTransform _rowRect;
@@ -27,11 +26,10 @@ public class SegmentCoupledRow : MonoBehaviour, IPointerEnterHandler, IPointerEx
         Highlight(false, true);
     }
 
-    public void Highlight(bool enable, bool bump)
+    public override void OnHighlight(bool enable, bool activeHighlight)
     {
         highlight.SetActive(enable);
-
-        if (!bump && enable)
+        if (!activeHighlight && enable)
         {
             //TODO: This is an expensive call but as far as I can see necessary to make the snapping work. I would look at redoing this code and trying to remove it, though we aren't calling this _that_ frequently
             Canvas.ForceUpdateCanvases();
@@ -45,8 +43,5 @@ public class SegmentCoupledRow : MonoBehaviour, IPointerEnterHandler, IPointerEx
             );
             _scrollRect.content.localPosition = result;
         }
-
-        if (coupledSegment != null && bump)
-            coupledSegment.Highlight(enable, false);
     }
 }

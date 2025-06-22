@@ -10,6 +10,7 @@ Library: C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Temp\Stagin
 --linker-options=PdbAltPath="My project_Data/Plugins/x86_64/lib_burst_generated.pdb"
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Temp\Burst
+--debug=LineOnly
 --key-folder=C:/Program Files/Unity/Hub/Editor/2021.3.43f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Library\Burst
 --output=C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Temp\StagingArea\Data\Plugins\x86_64\lib_burst_generated
@@ -39,6 +40,7 @@ Library: C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Temp\Stagin
 --linker-options=PdbAltPath="My project_Data/Plugins/x86_64/lib_burst_generated.pdb"
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Temp\Burst
+--debug=LineOnly
 --key-folder=C:/Program Files/Unity/Hub/Editor/2021.3.43f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Library\Burst
 --output=C:\Users\Deer\sandbox-tech-ui-test\ui-technical-design-test\Temp\StagingArea\Data\Plugins\x86_64\lib_burst_generated
